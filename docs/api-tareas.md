@@ -337,15 +337,15 @@ GET /api/tasks/estadisticas
 {
     "success": true,
     "data": {
-        "totalTareas": 3,
+        "totalTareas": 4,
         "porPrioridad": [
-            {
-                "prioridad": "alta",
-                "total": 1
-            },
             {
                 "prioridad": "media",
                 "total": 1
+            },
+            {
+                "prioridad": "alta",
+                "total": 2
             },
             {
                 "prioridad": "baja",
@@ -354,18 +354,24 @@ GET /api/tasks/estadisticas
         ],
         "porCategoria": [
             {
-                "categoria": "bbbbbbbbbbb",
+                "categoria": "Presupuesto",
                 "total": 1
             },
             {
-                "categoria": "eeeeeeeeeeeeeee",
+                "categoria": "Finanzas",
                 "total": 1
             },
             {
-                "categoria": "hhhhhhhhhhhhh",
+                "categoria": "Test",
+                "total": 1
+            },
+            {
+                "categoria": "Perrito",
                 "total": 1
             }
-        ]
+        ],
+        "completadas": 1,
+        "pendientes": 3
     }
 }
 ```
@@ -544,4 +550,133 @@ PATCH /api/tasks/1/completada
 **500 Internal Server Error**:
 ```json
 { "success": false, "message": "Error interno del servidor" }
+```
+
+---
+## GET /api/tasks/vencidas
+
+Devuelve las tareas vencidas del usuario: las que siguen pendientes y cuya fecha ya ha pasado.
+
+### Qué se envía
+
+- Cabecera `Authorization`.
+
+```
+Authorization: Bearer <token>
+GET /api/tasks/vencidas
+```
+
+### Qué responde
+
+**200 OK** — success
+```json
+{
+    "success": true,
+    "data": [
+        {
+            "id": 3,
+            "titulo": "Tareas vencidas  #136",
+            "descripcion": "Prepararme repasando todo lo apuntado hasta aprender la secuencia de inicio de un archivo React",
+            "fecha_hora": "2026-11-26 16:10:00",
+            "prioridad": "alta",
+            "categoria": "Presupuesto",
+            "user_id": 1,
+            "completada": 0,
+            "created_at": "2026-11-27 16:10:13"
+        },
+        {
+            "id": 1,
+            "titulo": "Entrevista a candidato backend",
+            "descripcion": "Prepararme repasando todo lo apuntado hasta aprender la secuencia de inicio de un archivo React",
+            "fecha_hora": "2026-11-27 16:02:00",
+            "prioridad": "media",
+            "categoria": "Marketing",
+            "user_id": 1,
+            "completada": 0,
+            "created_at": "2026-11-27 16:02:46"
+        }
+    ]
+}
+```
+**401 Unauthorized** — sin token o token inválido:
+```json
+{ "success": false, "message": "Falta el token" }
+```
+```json
+{ "success": false, "message": "Token no válido o caducado" }
+```
+**500 Internal Server Error**:
+```json
+{ "success": false, "message": "Error interno del servidor" }
+```
+---
+
+
+## GET /api/tasks/calendario
+
+Devuelve las tareas del usuario autenticado correspondientes al mes indicado, para mostrarlas en el calendario.
+
+### Qué se envía
+
+- Cabecera `Authorization`.
+- Parámetros obligatorios `anio` y `mes` en la query.
+
+```http
+GET /api/tasks/calendario?anio=2026&mes=11
+Authorization: Bearer <token>
+```
+
+| Parámetro | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| `anio` | entero | Sí | Año de las tareas (por ejemplo, `2026`). |
+| `mes` | entero entre `1` y `12` | Sí | Mes de las tareas (por ejemplo, `11`). |
+
+### Qué responde
+
+**200 OK** — tareas del mes solicitado:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 15,
+      "titulo": "Revisión de sprint",
+      "descripcion": "Preparar demo del calendario",
+      "fecha_hora": "2026-11-27T17:00:00.000Z",
+      "prioridad": "media",
+      "categoria": "Trabajo",
+      "completada": 0,
+      "user_id": 2
+    }
+  ]
+}
+```
+
+**400 Bad Request** — falta `anio` o `mes`, o no son números enteros válidos:
+
+```json
+{
+  "success": false,
+  "message": "El año y el mes son obligatorios"
+}
+```
+
+**401 Unauthorized** — sin token o token inválido:
+
+```json
+{ "success": false, "message": "Falta el token" }
+```
+
+```json
+{ "success": false, "message": "Token no válido o caducado" }
+```
+
+**500 Internal Server Error**:
+
+```json
+{
+  "success": false,
+  "message": "Error interno del servidor"
+}
 ```

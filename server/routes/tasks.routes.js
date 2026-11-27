@@ -43,8 +43,16 @@ router.get("/tasks/estadisticas", verificarToken, async (req, res) => {
     const [porCategoria] = await pool.query("SELECT categoria, COUNT(*) AS total FROM tasks WHERE user_id =? group by categoria",
       [req.usuario.id]
     );
+
+    const [porCompletadas] = await pool.query("SELECT COUNT(*) AS total FROM tasks WHERE user_id = ? AND completada = 1",
+      [req.usuario.id]
+    );
+    
     const totalTareas = total[0].total;
-    res.status(200).json({ success: true, data: { totalTareas, porPrioridad, porCategoria } });
+    const completadas = porCompletadas[0].total;
+    const pendientes = totalTareas - completadas;
+
+    res.status(200).json({ success: true, data: { totalTareas, porPrioridad, porCategoria, completadas, pendientes } });
   } catch (error) {
     console.error("Error en el servidor:", error);
     res.status(500).json({ success: false, message: "Error interno del servidor" });
@@ -82,6 +90,53 @@ router.get("/tasks/categorias", verificarToken, async (req, res) => {
   }
 });
 
+router.get("/tasks/calendario", verificarToken, async (req, res) => {
+  try {
+    const anio = Number(req.query.anio);
+    const mes = Number(req.query.mes);
+
+    if (
+      !req.query.anio ||
+      !req.query.mes ||
+      String(req.query.anio).trim() === "" ||
+      String(req.query.mes).trim() === "" ||
+      !Number.isInteger(anio) ||
+      !Number.isInteger(mes) ||
+      mes < 1 ||
+      mes > 12
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "El año y el mes son obligatorios",
+      });
+    }
+
+    const [rows] = await pool.query(
+      "SELECT * FROM tasks WHERE user_id = ? AND YEAR(fecha_hora) = ? AND MONTH(fecha_hora) = ? ORDER BY fecha_hora",
+      [req.usuario.id, anio, mes]
+    );
+
+    return res.status(200).json({ success: true, data: rows });
+  } catch (error) {
+    console.error("Error en el servidor:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Error interno del servidor",
+    });
+  }
+});
+
+router.get("/tasks/vencidas", verificarToken, async (req, res) => {
+  try {
+    const [vencidas] = await pool.query(`SELECT * FROM tasks WHERE user_id = ? AND completada = 0 AND fecha_hora < NOW() ORDER BY fecha_hora`,
+  [req.usuario.id]
+);
+    return res.status(200).json({ success: true, data: vencidas });
+  } catch (error) {
+    console.error("Error al obtener tareas vencidas:", error);
+    return res.status(500).json({ success: false,message: "Error interno del servidor",});
+  }
+});
 
 router.get("/tasks/:id", verificarToken, async (req, res) => {
   try {
