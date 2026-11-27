@@ -11,13 +11,14 @@ function Calendario() {
     const [mes, setMes] = useState(currentMes);
     const [error, setError] = useState(null);
     const [cargando, setCargando] = useState(true);
-   console.log(((new Date(anio, currentMes - 1, 1).getDay() + 6) % 7))
-
+    const [datosCalendario, setDatosCalendario] = useState(null);
+      
     useEffect(() => {
 
         const obtenerCalendario = async () => {
             try {
-                const datos = await fetch(`/tasks/calendario?anio=${anio}&mes=${mes}`, {
+                setCargando(true);
+                const datos = await fetch(`http://localhost:3000/api/tasks/calendario?anio=${anio}&mes=${mes}`, {
                     method: "GET",
                     headers: {
                         "Content-Type": "application/json",
@@ -29,30 +30,33 @@ function Calendario() {
 
                 if (datos.status === 400 && Array.isArray(calendar.errors)) {
                     setError({ api: calendar.errors.join(", ") });
-                } else {
-                    setError({ api: calendar.message });
                 }
 
+                setDatosCalendario(calendar.data)
 
             } catch (err) {
                 setError({ api: err.message });
+            } finally {
+                setCargando(false);
             }
         }
 
-    }, [mes])
+        obtenerCalendario();
 
-    // if (cargando) {
-    //     return (
-    //         <div className="calesario-cargando">
-    //             <p>Cargando...</p>
-    //         </div>
-    //     );
-    // }
+    }, [mes, token])
+
+    if (cargando) {
+        return (
+            <div className="calesario-cargando">
+                <p>Cargando...</p>
+            </div>
+        );
+    }
 
     if (error) {
         return (
             <div className="calendario-error">
-                <p>{error}</p>
+                <p>{error.api}</p>
             </div>
         );
     }
@@ -61,6 +65,7 @@ function Calendario() {
 
     return (
         <div className='calendario'>
+ 
             <div className='calendario-btn'>
                 <button onClick={() => setMes(mes - 1)}>anterior</button>
 
@@ -74,7 +79,7 @@ function Calendario() {
                     <div>a</div>
                     <div>a</div>
                     <div>a</div>
-                     <div>a</div>
+                    <div>a</div>
                 </div>
                 <div>
                     <div className='calendario-days'>M</div>
@@ -82,7 +87,7 @@ function Calendario() {
                     <div>a</div>
                     <div>a</div>
                     <div>a</div>
-                     <div>a</div>
+                    <div>a</div>
                 </div>
                 <div>
                     <div className='calendario-days'>M</div>
@@ -90,7 +95,7 @@ function Calendario() {
                     <div>a</div>
                     <div>a</div>
                     <div>a</div>
-                     <div>a</div>
+                    <div>a</div>
                 </div>
                 <div>
                     <div className='calendario-days'>J</div>
@@ -98,7 +103,7 @@ function Calendario() {
                     <div>a</div>
                     <div>a</div>
                     <div>a</div>
-                     <div>a</div>
+                    <div>a</div>
                 </div>
                 <div>
                     <div className='calendario-days'>V</div>
@@ -106,7 +111,7 @@ function Calendario() {
                     <div>a</div>
                     <div>a</div>
                     <div>a</div>
-                     <div>a</div>
+                    <div>a</div>
                 </div>
                 <div>
                     <div className='calendario-days'>S</div>
@@ -114,7 +119,7 @@ function Calendario() {
                     <div>a</div>
                     <div>a</div>
                     <div>a</div>
-                     <div>a</div>
+                    <div>a</div>
                 </div>
                 <div>
                     <div className='calendario-days'>D</div>
@@ -122,7 +127,7 @@ function Calendario() {
                     <div>a</div>
                     <div>a</div>
                     <div>a</div>
-                     <div>a</div>
+                    <div>a</div>
                 </div>
             </div>
         </div>
