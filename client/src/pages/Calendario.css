@@ -1,0 +1,44 @@
+.calendario {
+    width: 70%;
+    margin: auto;
+    padding: 20px;
+}
+
+.calendario-btn button {
+    margin: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    border: none;
+    padding: 5px 10px;
+}
+
+.calendario-btn button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.calendario-table {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.calendario-table>div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+
+.calendario-table>div>div {
+    background-color: var(--color-bg);
+    padding: 5px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 5px;
+}
+
+.calendario-table>div .calendario-days {
+    background-color: var(--color-surface-hover);
+}
+
