@@ -28,7 +28,7 @@ Se muestra la Preview URL de Ethereal en la consola del servidor.
 ```json
 {
   "success": true,
-  "message": "Usuario creado",
+  "message": "Te hemos enviado un correo para confirmar la cuenta",
   "data": { "nombre": "test", "email": "test@example.com" }
 }
 ```
@@ -354,10 +354,10 @@ solicitud de recuperación de contraseña.
   "success": false,
   "message": "Error interno del servidor"
 }
+```
+
 ---
 
-
-```
 ## POST /api/users/confirmar
 
 Confirma la cuenta del usuario mediante el token JWT recibido por correo.
@@ -396,3 +396,4 @@ El token debe ser válido y no haber caducado.
   "success": false,
   "message": "Error interno del servidor"
 }
+```
