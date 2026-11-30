@@ -25,7 +25,7 @@ function Registro() {
             return
         }
         try {
-            const res = await fetch('http://localhost:3000/api/users/register', {
+            const res = await fetch('http://192.168.100.104:3000/api/users/register', {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ nombre: nombre, email: email, password: password })

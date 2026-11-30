@@ -26,7 +26,7 @@ function CambiarPassword() {
         }
 
         try {
-            const res = await fetch('http://localhost:3000/api/users/password', {
+            const res = await fetch('http://192.168.100.104:3000/api/users/password', {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
