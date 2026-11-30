@@ -210,6 +210,7 @@ router.post('/tasks', verificarToken, async (req, res) => {
       data: nuevaTarea
     });
   } catch (error) {
+    console.error("Error en crear tarea:", error);
     return res.status(500).json({ success: false, message: "Error interno del servidor" });
   }
 });
