@@ -13,7 +13,7 @@ function Recuperar() {
         setError("");
         
         try {
-            const respuesta = await fetch('http://192.168.100.104:3000/api/users/recuperar',{
+            const respuesta = await fetch('/api/users/recuperar',{
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

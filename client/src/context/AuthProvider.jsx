@@ -10,7 +10,7 @@ export function AuthProvider({ children }) {
     useEffect(() => {
         if (!token) return
 
-        fetch('http://192.168.100.104:3000/api/users/perfil', {
+        fetch('/api/users/perfil', {
             headers: { Authorization: `Bearer ${token}` },
         })
             .then(res => {
@@ -26,7 +26,7 @@ export function AuthProvider({ children }) {
     }, [token])
 
     async function login(email, password) {
-        const res = await fetch('http://192.168.100.104:3000/api/users/login', {
+        const res = await fetch('/api/users/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password }),

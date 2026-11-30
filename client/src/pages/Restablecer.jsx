@@ -21,7 +21,7 @@ function Restablecer() {
         }
 
         try {
-            const respuesta = await fetch('http://192.168.100.104:3000/api/users/restablecer', {
+            const respuesta = await fetch('/api/users/restablecer', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

@@ -13,7 +13,7 @@ function Hoy() {
     useEffect(() => {
         const CargarHoy = async () => {
             try {
-                const res = await fetch('http://192.168.100.104:3000/api/tasks/hoy', {
+                const res = await fetch('/api/tasks/hoy', {
                     method: "GET",
                     headers: {
                         "Content-Type": "application/json",
@@ -37,7 +37,7 @@ function Hoy() {
 
     const eliminarTarea = async (id) => {
         try {
-            const res = await fetch(`http://localhost:3000/api/tasks/${id}`, {
+            const res = await fetch(`/api/tasks/${id}`, {
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
@@ -60,7 +60,7 @@ function Hoy() {
             const tarea = tareas.find((t) => t.id === id);
             if (!tarea || Boolean(tarea.completada) === nuevoEstado) return;
 
-            const res = await fetch(`http://localhost:3000/api/tasks/${id}/completada`, {
+            const res = await fetch(`/api/tasks/${id}/completada`, {
                 method: 'PATCH',
                 headers: { Authorization: `Bearer ${token}` }
             });

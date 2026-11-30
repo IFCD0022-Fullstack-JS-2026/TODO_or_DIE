@@ -17,7 +17,7 @@ function Inicio() {
     useEffect(() => {
         const cargarCategorias = async () => {
             try {
-                const res = await fetch('http://192.168.100.104:3000/api/tasks/categorias', {
+                const res = await fetch('/api/tasks/categorias', {
                     headers: {
                         'Authorization': `Bearer ${token}`
                     }
@@ -47,7 +47,7 @@ function Inicio() {
                 }
 
                 const query = params.length > 0 ? `?${params.join('&')}` : '';
-                const res = await fetch(`http://192.168.100.104:3000/api/tasks${query}`, {
+                const res = await fetch(`/api/tasks${query}`, {
                     headers: {
                         'Authorization': `Bearer ${token}`
                     }
@@ -67,7 +67,7 @@ function Inicio() {
 
     const eliminarTarea = async (id) => {
         try {
-            const res = await fetch(`http://192.168.100.104:3000/api/tasks/${id}`, {
+            const res = await fetch(`/api/tasks/${id}`, {
                 method: 'DELETE',
                 headers: {
                     'Authorization': `Bearer ${token}`
@@ -93,7 +93,7 @@ function Inicio() {
 
             if (!tarea || Boolean(tarea.completada) === nuevoEstado) return;
 
-            const res = await fetch(`http://192.168.100.104:3000/api/tasks/${id}/completada`, {
+            const res = await fetch(`/api/tasks/${id}/completada`, {
                 method: 'PATCH',
                 headers: { Authorization: `Bearer ${token}` }
             });
