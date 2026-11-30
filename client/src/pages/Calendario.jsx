@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
-import './Calendario.css'
-import { useAuth } from "../context/useAuth.js";
+import { useAuth } from '../context/useAuth.js';
+import './Inicio.css';
+import './Calendario.css';
+
+const MESES = [
+    'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+    'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+];
 
 const date = new Date();
 const currentMes = date.getMonth() + 1;
@@ -17,7 +23,6 @@ function Calendario() {
     const cambiarMes = (direccion) => {
         let nuevoMes = mes + direccion;
         let nuevoAnio = anio;
-
         if (nuevoMes > 12) {
             nuevoMes = 1;
             nuevoAnio += 1;
@@ -25,67 +30,60 @@ function Calendario() {
             nuevoMes = 12;
             nuevoAnio -= 1;
         }
-
         setMes(nuevoMes);
         setAnio(nuevoAnio);
     };
 
     useEffect(() => {
-
         const obtenerCalendario = async () => {
             try {
                 setCargando(true);
-                const datos = await fetch(`http://localhost:3000/api/tasks/calendario?anio=${anio}&mes=${mes}`, {
-                    method: "GET",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Authorization": `Bearer ${token}`
-                    },
-                });
-
+                const datos = await fetch(
+                    `http://localhost:3000/api/tasks/calendario?anio=${anio}&mes=${mes}`,
+                    {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        }
+                    }
+                );
                 const calendar = await datos.json();
-
                 if (datos.status === 400 && Array.isArray(calendar.errors)) {
-                    setError({ api: calendar.errors.join(", ") });
+                    setError({ api: calendar.errors.join(', ') });
                 }
-
-                setDatosCalendario(calendar.data)
-
+                setDatosCalendario(calendar.data);
             } catch (err) {
                 setError({ api: err.message });
             } finally {
                 setCargando(false);
             }
-        }
-
+        };
         obtenerCalendario();
-
-    }, [mes, anio, token])
+    }, [mes, anio, token]);
 
     const primerDiaSemana = (new Date(anio, mes - 1, 1).getDay() + 6) % 7;
     const totalDiasMes = new Date(anio, mes, 0).getDate();
 
-    // Función para buscar tareas que coincidan con una fecha específica (YYYY-MM-DD)
+    const hoy = new Date();
+    const hoyStr = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
+
     const obtenerTareasPorFecha = (fechaBuscada) => {
         if (!Array.isArray(datosCalendario)) return [];
-        return datosCalendario.filter(item => item.fecha_hora && item.fecha_hora.startsWith(fechaBuscada));
+        return datosCalendario.filter(
+            (item) => item.fecha_hora && item.fecha_hora.startsWith(fechaBuscada)
+        );
     };
 
-    // Generar la estructura de días intercalando espacios vacíos al inicio
     const generarDiasMes = () => {
         const diasArray = [];
-
-        // Rellenar espacios vacíos antes del día 1 del mes
         for (let i = 0; i < primerDiaSemana; i++) {
             diasArray.push({ vacio: true, id: `vacio-${i}` });
         }
-
-        // Rellenar los días reales del mes
         for (let i = 1; i <= totalDiasMes; i++) {
             const mesStr = String(mes).padStart(2, '0');
             const diaStr = String(i).padStart(2, '0');
             const fechaCompleta = `${anio}-${mesStr}-${diaStr}`;
-
             diasArray.push({
                 vacio: false,
                 numeroDia: i,
@@ -93,85 +91,97 @@ function Calendario() {
                 tareas: obtenerTareasPorFecha(fechaCompleta)
             });
         }
-
         return diasArray;
     };
 
     const diasDelMes = generarDiasMes();
 
     if (cargando) {
-        return (
-            <div className="calesario-cargando">
-                <p>Cargando...</p>
-            </div>
-        );
+        return <p className="calendario-estado">Cargando...</p>;
     }
 
     if (error) {
-        return (
-            <div className="calendario-error">
-                <p>{error.api}</p>
-            </div>
-        );
+        return <p className="calendario-estado calendario-error">{error.api}</p>;
     }
 
-    const colorPrioridad = (prioridad) => {
-        if (prioridad.toLowerCase() == "alta") {
-            return "high";
-        }
-
-        if (prioridad.toLowerCase() == "baja") {
-            return "low";
-        }
-
-        return "medium";
-    }
-
+    const clasePrioridad = (prioridad) => {
+        const p = (prioridad || '').toLowerCase();
+        if (p === 'alta') return 'calendario-prioridad-alta';
+        if (p === 'baja') return 'calendario-prioridad-baja';
+        return 'calendario-prioridad-media';
+    };
 
     return (
-        <div className='calendario'>
+        <main className="calendario">
+            <h1 className="inicio-titulo">Calendario</h1>
 
+            <div className="calendario-cabecera">
+                <button
+                    type="button"
+                    className="calendario-btn"
+                    onClick={() => cambiarMes(-1)}
+                >
+                    ‹ Anterior
+                </button>
 
-            <div className='calendario-btn'>
-                <button onClick={() => cambiarMes(-1)}>anterior</button>
+                <h2 className="calendario-fecha">
+                    {MESES[mes - 1]} {anio}
+                </h2>
 
-                <button onClick={() => cambiarMes(+1)}>siguiente</button>
+                <button
+                    type="button"
+                    className="calendario-btn"
+                    onClick={() => cambiarMes(1)}
+                >
+                    Siguiente ›
+                </button>
             </div>
-            <div className='calendario-fecha'>{mes} / {anio}</div>
 
-            <div className='calendario-table'>
-                <div className='calendario-days'>L</div>
-                <div className='calendario-days'>M</div>
-                <div className='calendario-days'>X</div>
-                <div className='calendario-days'>J</div>
-                <div className='calendario-days'>V</div>
-                <div className='calendario-days'>S</div>
-                <div className='calendario-days'>D</div>
-                {diasDelMes.map((dia) => (
-                    dia.vacio ? (
-                        <div key={dia.id} className='calendario-celda vacia'></div>
-                    ) : (
-                        <div key={dia.fecha} className='calendario-celda'>
-                            <span className="numero-dia">{dia.numeroDia}</span>
-                            <div className="tareas-contenedor">
-                                {dia.tareas.map((tarea, index) => (
-                                    <div key={index} className="calendario-tarea-item" title={tarea.titulo}>
-                                        <div>
-                                            <div>{tarea.titulo}</div>
-                                            <span style={{ backgroundColor: `var(--color-priority-${colorPrioridad(tarea.prioridad)})` }}>
-                                                {tarea.prioridad}
-                                            </span>
-                                        </div>
+            <div className="calendario-table">
+                {['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((letra, i) => (
+                    <div key={`dia-semana-${i}`} className="calendario-dia-semana">
+                        {letra}
+                    </div>
+                ))}
 
+                {diasDelMes.map((dia) => {
+                    if (dia.vacio) {
+                        return (
+                            <div
+                                key={dia.id}
+                                className="calendario-celda calendario-celda-vacia"
+                            />
+                        );
+                    }
+
+                    const esHoy = dia.fecha === hoyStr;
+
+                    return (
+                        <div
+                            key={dia.fecha}
+                            className={`calendario-celda ${esHoy ? 'calendario-hoy' : ''}`}
+                        >
+                            <span className="calendario-numero-dia">{dia.numeroDia}</span>
+
+                            <div className="calendario-tareas">
+                                {dia.tareas.map((tarea) => (
+                                    <div key={tarea.id} className="calendario-tarea-item">
+                                        <span className="calendario-tarea-titulo">
+                                            {tarea.titulo}
+                                        </span>
+                                        <span
+                                            className={`calendario-prioridad ${clasePrioridad(tarea.prioridad)}`}
+                                        >
+                                            {tarea.prioridad}
+                                        </span>
                                     </div>
                                 ))}
                             </div>
                         </div>
-                    )
-                ))}
-
+                    );
+                })}
             </div>
-        </div>
+        </main>
     );
 }
 
