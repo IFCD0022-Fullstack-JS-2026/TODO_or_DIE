@@ -15,6 +15,7 @@ import Restablecer from './pages/Restablecer.jsx'
 import { useAuth } from './context/useAuth.js'
 import BotonTema from './components/BotonTema';
 import CambiarPassword from './pages/CambiarPassword';
+import Calendario from './pages/Calendario.jsx'
 
 function App() {
   const navigate = useNavigate();
@@ -36,6 +37,7 @@ function App() {
               <>
                 <NavLink to="/">Mis tareas</NavLink>
                 <NavLink to="/tasks/hoy">Para Hoy</NavLink>
+                <NavLink to="/tasks/calendario">Calendario</NavLink>
                 <NavLink to="/tareas/estadisticas">Estadísticas</NavLink>
                 <NavLink to="/perfil">Mi perfil</NavLink>
               </>
@@ -108,6 +110,12 @@ function App() {
         <Route path="/tasks/hoy" element={
           <RutaProtegida>
             <Hoy />
+          </RutaProtegida>
+        } />
+
+        <Route path="/tasks/calendario" element={
+          <RutaProtegida>
+            <Calendario />
           </RutaProtegida>
         } />
 
