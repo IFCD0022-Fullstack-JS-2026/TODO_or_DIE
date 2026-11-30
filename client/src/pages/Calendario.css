@@ -22,6 +22,11 @@
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 8px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 5px;
+    padding: 20px;
+    background-color: var(--color-bg);
+   
 }
 
 .calendario-table>div {
@@ -32,7 +37,6 @@
 
 
 .calendario-table>div>div {
-    background-color: var(--color-bg);
     padding: 5px;
     border: 1px solid var(--color-border-strong);
     border-radius: 5px;
@@ -42,3 +46,33 @@
     background-color: var(--color-surface-hover);
 }
 
+.calendario-tarea-item{
+    border: 1px solid var(--color-border-strong);
+    margin: 5px;
+    border-radius: 5px;
+    padding: 5px;
+    font-size: var(--fs-sm);
+
+}
+.calendario-tarea-item > div{
+    display: flex;
+    justify-content: space-between;
+}
+
+.calendario-tarea-item span{
+    color: var(--color-bg);
+    padding: 2px;
+    border-radius: 5px;
+    margin-left: 3px;
+}
+
+.tareas-contenedor{
+    min-height: 70px;
+    background-color: var(--color-bg-subtle);
+}
+
+.calendario-fecha{
+    text-align: center;
+    font-weight: bold;
+    font-size: var(--fs-2xl);
+}
