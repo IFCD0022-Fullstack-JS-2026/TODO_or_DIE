@@ -114,7 +114,7 @@ function FormPerfil({ usuario, setUsuario, token, logout }) {
                     <div className='modal-texto'>
                         <p>¿Seguro que quieres borrar tu cuenta? Se borrarán también tus tareas.</p>
                         <div className='modal-botones'>
-                            <button onClick={() => setMostrarModal(false)}>
+                            <button className='boton-cancelar' type='button' onClick={() => setMostrarModal(false)}>
                                 Cancelar
                             </button>
                              <button className="perfil-borrar" type='button' onClick={handleBorrar}>
