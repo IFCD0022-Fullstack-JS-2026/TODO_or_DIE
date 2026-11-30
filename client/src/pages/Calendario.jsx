@@ -40,15 +40,13 @@ function Calendario() {
         const obtenerCalendario = async () => {
             try {
                 setCargando(true);
-                const datos = await fetch(
-                    `http://localhost:3000/api/tasks/calendario?anio=${anio}&mes=${mes}`,
-                    {
-                        method: 'GET',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Authorization': `Bearer ${token}`
-                        }
+                const datos = await fetch(`/api/tasks/calendario?anio=${anio}&mes=${mes}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
                     }
+                }
                 );
                 const calendar = await datos.json();
                 if (datos.status === 400 && Array.isArray(calendar.errors)) {

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link } from 'react-router';
 import { useAuth } from '../context/useAuth';
-import { formatearFecha } from '../utils/fecha';
+import TarjetaTarea from '../components/TarjetaTarea';
 import './Inicio.css';
 import './Perfil.css';
 
@@ -79,47 +78,6 @@ function Hoy() {
         }
     };
 
-    const renderTarjeta = (tarea) => (
-        <article
-            key={tarea.id}
-            className={`inicio-card ${tarea.completada ? 'inicio-card-hecha' : ''}`}
-        >
-            <div>
-                <h3 className="inicio-card-titulo">{tarea.titulo}</h3>
-                <p className="inicio-desc">{tarea.descripcion}</p>
-            </div>
-
-            <div className="inicio-propiedad">
-                <span className="inicio-fecha">{formatearFecha(tarea.fecha_hora)}</span>
-                <span className={`inicio-prioridad inicio-prioridad-${tarea.prioridad}`}>
-                    {tarea.prioridad}
-                </span>
-                <span className="inicio-cat">{tarea.categoria}</span>
-            </div>
-
-            <div className="inicio-botones">
-                <select
-                    className={`inicio-estado ${tarea.completada ? 'inicio-estado-hecha' : 'inicio-estado-pendiente'}`}
-                    value={tarea.completada ? 'hecha' : 'pendiente'}
-                    onChange={(e) => cambiarEstado(tarea.id, e.target.value === 'hecha')}
-                    aria-label="Estado de la tarea"
-                >
-                    <option value="pendiente">Pendiente</option>
-                    <option value="hecha">Hecha</option>
-                </select>
-
-                <div className="inicio-acciones">
-                    <Link to={`/tareas/${tarea.id}/editar`} className="inicio-editar">
-                        Editar
-                    </Link>
-                    <button className="inicio-borrar" onClick={() => eliminarTarea(tarea.id)}>
-                        Borrar
-                    </button>
-                </div>
-            </div>
-        </article>
-    );
-
     if (cargando) return <p>Cargando...</p>;
     if (error) return <p className="perfil-error">{error}</p>;
 
@@ -130,34 +88,29 @@ function Hoy() {
             {tareas.length === 0 ? (
                 <p className="inicio-vacio">No tienes tareas para hoy</p>
             ) : (
-                <>
-                    <section className="inicio-grupo">
-                        <h2 className="inicio-grupo-titulo">Prioridad Alta</h2>
-                        <div className="inicio-cards">
-                            {tareas
-                                .filter((t) => (t.prioridad ?? '').toLowerCase() === 'alta')
-                                .map(renderTarjeta)}
-                        </div>
-                    </section>
-
-                    <section className="inicio-grupo">
-                        <h2 className="inicio-grupo-titulo">Prioridad Media</h2>
-                        <div className="inicio-cards">
-                            {tareas
-                                .filter((t) => (t.prioridad ?? '').toLowerCase() === 'media')
-                                .map(renderTarjeta)}
-                        </div>
-                    </section>
-
-                    <section className="inicio-grupo">
-                        <h2 className="inicio-grupo-titulo">Prioridad Baja</h2>
-                        <div className="inicio-cards">
-                            {tareas
-                                .filter((t) => (t.prioridad ?? '').toLowerCase() === 'baja')
-                                .map(renderTarjeta)}
-                        </div>
-                    </section>
-                </>
+                ['alta', 'media', 'baja'].map((prioridad) => {
+                    const tareasFiltradas = tareas.filter(
+                        (t) => (t.prioridad ?? '').toLowerCase() === prioridad
+                    );
+                    if (tareasFiltradas.length === 0) return null;
+                    return (
+                        <section key={prioridad} className="inicio-grupo">
+                            <h2 className="inicio-grupo-titulo">
+                                Prioridad {prioridad.charAt(0).toUpperCase() + prioridad.slice(1)}
+                            </h2>
+                            <div className="inicio-cards">
+                                {tareasFiltradas.map((tarea) => (
+                                    <TarjetaTarea
+                                        key={tarea.id}
+                                        tarea={tarea}
+                                        onCambiarEstado={cambiarEstado}
+                                        onBorrar={eliminarTarea}
+                                    />
+                                ))}
+                            </div>
+                        </section>
+                    );
+                })
             )}
         </main>
     );

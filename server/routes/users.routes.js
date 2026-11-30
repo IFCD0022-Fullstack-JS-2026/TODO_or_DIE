@@ -3,11 +3,17 @@ const express = require("express");
 const router = express.Router();
 const bcrypt = require("bcryptjs");
 const jwt = require('jsonwebtoken');
-const { UserSchema, LoginSchema, PerfilSchema, PasswordSchema } = require('../schemas/user.schema.js');
+const {
+    UserSchema,
+    LoginSchema,
+    PerfilSchema,
+    PasswordSchema,
+    RecuperarSchema,
+    RestablecerSchema
+} = require('../schemas/user.schema.js');
 const pool = require("../db/connection.js")
 const { verificarToken } = require("../middleware/verificarToken.js");
 const nodemailer = require("nodemailer");
-const { RecuperarSchema, RestablecerSchema } = require('../schemas/user.schema.js');
 
 router.post("/users/register", async (req, res) => {
     try {
@@ -56,6 +62,7 @@ router.post("/users/register", async (req, res) => {
             data: { nombre, email }
         });
     } catch (error) {
+        console.error("Error en register:", error);
         return res.status(500).json({ success: false, message: "Error interno del servidor" });
     }
 });
@@ -126,6 +133,7 @@ router.post("/users/login", async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Error en login:", error);
         return res.status(500).json({ success: false, message: "Error interno del servidor" });
     }
 });
@@ -143,6 +151,7 @@ router.get("/users/perfil", verificarToken, async (req, res) => {
 
         return res.status(200).json({ success: true, data: result[0] });
     } catch (error) {
+        console.error("Error al obtener perfil:", error);
         return res.status(500).json({ success: false, message: "Error interno del servidor" });
     }
 });
@@ -180,6 +189,7 @@ router.put("/users/perfil", verificarToken, async (req, res) => {
             data: { id: req.usuario.id, nombre, email }
         });
     } catch (error) {
+        console.error("Error en actualizar perfil:", error);
         return res.status(500).json({ success: false, message: "Error interno del servidor" });
     }
 
@@ -205,7 +215,7 @@ router.delete("/users/perfil", verificarToken, async (req, res) => {
             message: "Cuenta borrada"
         });
     } catch (error) {
-        console.error(error)
+        console.error("Error al borrar cuenta:", error);
         return res.status(500).json({ success: false, message: "Error interno del servidor" });
     }
 
@@ -251,6 +261,7 @@ router.put("/users/password", verificarToken, async (req, res) => {
         res.status(200).json({ success: true, message: "Contraseña actualizada" });
 
     } catch (error) {
+        console.error("Error en cambiar contraseña:", error);
         return res.status(500).json({ success: false, message: "Error interno del servidor" });
     }
 });
