@@ -66,17 +66,19 @@ router.post("/users/confirmar", async (req, res) => {
             if (!token) {
                 return res.status(400).json({success: false, message: "El enlace no es válido o ha caducado"});
             }
-        const datosToken = jwt.verify(token, process.env.JWT_SECRET);
-            if (datosToken.tipo !== "confirmar") {
-                return res.status(400).json({success: false, message: "El enlace no es válido o ha caducado"});
+        let decoded;
+            try {
+                decoded = jwt.verify(token, process.env.JWT_SECRET);
+            } catch (err) {
+                return res.status(400).json({ success: false, message: "El enlace no es válido o ha caducado"});
             }
+        if (decoded.tipo !== "confirmar") {
+            return res.status(400).json({ success: false, message: "El enlace no es válido o ha caducado"});
+        }
 
-        await pool.query("UPDATE users SET confirmado = TRUE WHERE id = ?", [datosToken.id]);
+        await pool.query("UPDATE users SET confirmado = TRUE WHERE id = ?", [decoded.id]);
 
-        return res.status(200).json({
-            success: true,
-            message: "Cuenta confirmada correctamente"
-        });
+        return res.status(200).json({ success: true,message: "Cuenta confirmada correctamente"});
     } catch (error) {
         return res.status(500).json({ success: false, message: "Error interno del servidor" });
     }
