@@ -29,15 +29,56 @@ router.post("/users/register", async (req, res) => {
 
         const passwordCifrada = await bcrypt.hash(password, 10);
 
-        await pool.query(
-            "insert into users (nombre, email, password) values (?, ?, ?)",
-            [nombre, email, passwordCifrada]
-        );
+        const [insertResult] = await pool.query("insert into users (nombre, email, password) values (?, ?, ?)", [nombre, email, passwordCifrada]);
+
+        const token = jwt.sign({ id: insertResult.insertId, tipo: "confirmar" }, process.env.JWT_SECRET, { expiresIn: "1d" });
+        const enlace = `http://localhost:5173/confirmar/${token}`;
+
+        const account = await nodemailer.createTestAccount();
+        const transporter = nodemailer.createTransport({
+            host: account.smtp.host,
+            port: account.smtp.port,
+            secure: account.smtp.secure,
+            auth: { user: account.user, pass: account.pass }
+        });
+
+        const info = await transporter.sendMail({
+            from: '"TODO or DIE" <no-reply@todoordie.com>',
+            to: email,
+            subject: "Confirma tu cuenta",
+            text: enlace
+        });
+        console.log("Preview URL:", nodemailer.getTestMessageUrl(info));
+
         return res.status(201).json({
             success: true,
-            message: "Usuario creado",
+            message: "Te hemos enviado un correo para confirmar la cuenta",
             data: { nombre, email }
         });
+    } catch (error) {
+        return res.status(500).json({ success: false, message: "Error interno del servidor" });
+    }
+});
+
+router.post("/users/confirmar", async (req, res) => {
+    try {
+        const { token } = req.body;
+            if (!token) {
+                return res.status(400).json({success: false, message: "El enlace no es válido o ha caducado"});
+            }
+        let decoded;
+            try {
+                decoded = jwt.verify(token, process.env.JWT_SECRET);
+            } catch (err) {
+                return res.status(400).json({ success: false, message: "El enlace no es válido o ha caducado"});
+            }
+        if (decoded.tipo !== "confirmar") {
+            return res.status(400).json({ success: false, message: "El enlace no es válido o ha caducado"});
+        }
+
+        await pool.query("UPDATE users SET confirmado = TRUE WHERE id = ?", [decoded.id]);
+
+        return res.status(200).json({ success: true,message: "Cuenta confirmada correctamente"});
     } catch (error) {
         return res.status(500).json({ success: false, message: "Error interno del servidor" });
     }
@@ -67,6 +108,13 @@ router.post("/users/login", async (req, res) => {
             return res.status(401).json({ success: false, message: "Email o contraseña incorrectos" });
         }
 
+        if (!usuario.confirmado) {
+            return res.status(403).json({
+                success:false,
+                message:"Confirma tu cuenta desde el correo antes de entrar"
+            });
+        }
+        
         const token = jwt.sign({ id: usuario.id, nombre: usuario.nombre }, process.env.JWT_SECRET, {
             expiresIn: "1h"
         })

@@ -8,7 +8,9 @@ Los routers se montan en `/api` desde `server/index.js`, así que las rutas fina
 
 ## POST /api/users/register
 
-Registra un nuevo usuario.
+Registra un nuevo usuario con la cuenta sin confirmar y envía un correo con un enlace de confirmación que incluye un token JWT válido durante 1 día.
+
+Se muestra la Preview URL de Ethereal en la consola del servidor.
 
 ### Request body
 
@@ -26,7 +28,7 @@ Registra un nuevo usuario.
 ```json
 {
   "success": true,
-  "message": "Usuario creado",
+  "message": "Te hemos enviado un correo para confirmar la cuenta",
   "data": { "nombre": "test", "email": "test@example.com" }
 }
 ```
@@ -50,7 +52,7 @@ Registra un nuevo usuario.
 
 ## POST /api/users/login
 
-Inicia sesión con email y contraseña.
+Inicia sesión con email y contraseña. Requiere que la cuenta esté confirmada
 
 ### Request body
 
@@ -81,7 +83,13 @@ Inicia sesión con email y contraseña.
 ```json
 { "success": false, "message": "Email o contraseña incorrectos" }
 ```
-
+**403 Forbidden**
+``` json
+{
+    "success": false,
+    "message": "Confirma tu cuenta desde el correo antes de entrar"
+}
+```
 **500 Internal Server Error**:
 ```json
 { "success": false, "message": "Error interno del servidor" }
@@ -341,6 +349,48 @@ solicitud de recuperación de contraseña.
 
 **500 Internal Server Error:**
 
+``` json
+{
+  "success": false,
+  "message": "Error interno del servidor"
+}
+```
+
+---
+
+## POST /api/users/confirmar
+
+Confirma la cuenta del usuario mediante el token JWT recibido por correo.
+
+No requiere autenticación.
+
+El token debe ser válido y no haber caducado.
+
+### Request body
+
+``` json
+{
+  "token": "token_jwt_confirmar"
+}
+
+```
+### Respuestas
+
+**200 OK**
+``` json
+{
+  "success": true,
+  "message": "Cuenta confirmada correctamente"
+}
+```
+**400 Bad Request**
+``` json
+{
+  "success": false,
+  "message": "El enlace no es válido o ha caducado"
+}
+```
+**500 Internal Server Error:**
 ``` json
 {
   "success": false,

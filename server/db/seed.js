@@ -13,13 +13,15 @@ async function cargarDatosPrueba(){
     const passwordCifrada4 = await bcrypt.hash('zasxdc44', 10);
 
     await pool.query(`
-        INSERT INTO users (id, nombre, email, password, created_at) 
+        INSERT INTO users (id, nombre, email, password, confirmado, created_at) 
         VALUES 
-        (DEFAULT, 'Saida', 'Saida@email.com', ?, DEFAULT),
-        (DEFAULT, 'Armand', 'Armand@email.com', ? , DEFAULT),
-        (DEFAULT, 'Maria', 'Maria@email.com', ? , DEFAULT),
-        (DEFAULT, 'Dani', 'Dani@email.com', ? , DEFAULT);
+        (DEFAULT, 'Saida', 'Saida@email.com', ?, TRUE, DEFAULT),
+        (DEFAULT, 'Armand', 'Armand@email.com', ? , TRUE, DEFAULT),
+        (DEFAULT, 'Maria', 'Maria@email.com', ? , TRUE, DEFAULT),
+        (DEFAULT, 'Dani', 'Dani@email.com', ? , TRUE, DEFAULT);
     `, [passwordCifrada1, passwordCifrada2, passwordCifrada3, passwordCifrada4]);
+
+    await pool.query("UPDATE users SET confirmado = TRUE;");
 
     // 3. Insertar tareas en su propia consulta (prioridades en minúscula y comillas simples)
     await pool.query(`
