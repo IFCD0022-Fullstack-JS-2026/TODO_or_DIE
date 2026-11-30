@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
-import { useAuth } from '../context/useAuth.js';
 import './Inicio.css';
 import './Calendario.css';
+import { useAuth } from '../context/useAuth.js';
 
 const MESES = [
     'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
     'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
 ];
+
+const DIAS_SEMANA = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
 const date = new Date();
 const currentMes = date.getMonth() + 1;
@@ -84,10 +86,13 @@ function Calendario() {
             const mesStr = String(mes).padStart(2, '0');
             const diaStr = String(i).padStart(2, '0');
             const fechaCompleta = `${anio}-${mesStr}-${diaStr}`;
+            const fechaObj = new Date(anio, mes - 1, i);
+            const diaSemana = DIAS_SEMANA[fechaObj.getDay()];
             diasArray.push({
                 vacio: false,
                 numeroDia: i,
                 fecha: fechaCompleta,
+                diaSemana,
                 tareas: obtenerTareasPorFecha(fechaCompleta)
             });
         }
@@ -161,7 +166,14 @@ function Calendario() {
                             key={dia.fecha}
                             className={`calendario-celda ${esHoy ? 'calendario-hoy' : ''}`}
                         >
-                            <span className="calendario-numero-dia">{dia.numeroDia}</span>
+                            <div className="calendario-info-dia">
+                                <span className="calendario-numero-dia">
+                                    {dia.numeroDia}
+                                </span>
+                                <span className="calendario-dia-nombre">
+                                    {dia.diaSemana}
+                                </span>
+                            </div>
 
                             <div className="calendario-tareas">
                                 {dia.tareas.map((tarea) => (

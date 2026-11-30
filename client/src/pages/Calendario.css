@@ -171,19 +171,108 @@
     border-radius: var(--radius-md);
 }
 
+.calendario-info-dia {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    min-width: 0;
+}
+
+.calendario-dia-nombre {
+    display: none;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    text-transform: capitalize;
+    color: var(--color-text-secondary);
+}
+
 @media (max-width: 768px) {
     .calendario {
         padding: var(--space-4);
     }
 
+    .calendario-cabecera {
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-bottom: var(--space-4);
+    }
+
+    .calendario-fecha {
+        font-size: var(--fs-xl);
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .calendario-btn {
+        padding: var(--space-1) var(--space-3);
+        font-size: var(--fs-sm);
+    }
+
     .calendario-table {
-        padding: var(--space-2);
-        gap: var(--space-1);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        padding: var(--space-3);
+    }
+
+    .calendario-dia-semana,
+    .calendario-celda-vacia {
+        display: none;
     }
 
     .calendario-celda {
-        min-height: 70px;
-        padding: var(--space-1);
+        flex-direction: row;
+        align-items: flex-start;
+        gap: var(--space-3);
+        min-height: auto;
+        padding: var(--space-2) var(--space-3);
+    }
+
+    .calendario-numero-dia {
+        flex-shrink: 0;
+        width: 2.25rem;
+        height: 2.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: var(--fs-base);
+        background: var(--color-bg-subtle);
+        border-radius: var(--radius-sm);
+    }
+
+    .calendario-tarea-titulo {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        word-break: break-word;
+    }
+
+    .calendario-tareas {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .calendario-tarea-item {
+        width: 100%;
+        padding: var(--space-1) var(--space-2);
+    }
+
+    .calendario-info-dia {
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .calendario-dia-nombre {
+        display: block;
+        font-size: var(--fs-xs);
+        color: var(--color-text-secondary);
+    }
+}
+
+@media (max-width: 480px) {
+    .calendario {
+        padding: var(--space-3);
     }
 
     .calendario-fecha {
@@ -193,5 +282,19 @@
     .calendario-btn {
         padding: var(--space-1) var(--space-2);
         font-size: var(--fs-xs);
+    }
+
+    .calendario-table {
+        padding: var(--space-2);
+    }
+
+    .calendario-numero-dia {
+        width: 2rem;
+        height: 2rem;
+        font-size: var(--fs-sm);
+    }
+
+    .calendario-tarea-item {
+        flex-wrap: wrap;
     }
 }
