@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from 'react-router';
 import { useAuth } from '../context/useAuth';
+import { formatearFecha } from '../utils/fecha';
 import './Inicio.css';
 import './Perfil.css';
 
@@ -89,7 +90,7 @@ function Hoy() {
             </div>
 
             <div className="inicio-propiedad">
-                <span className="inicio-fecha">{tarea.fecha_hora}</span>
+                <span className="inicio-fecha">{formatearFecha(tarea.fecha_hora)}</span>
                 <span className={`inicio-prioridad inicio-prioridad-${tarea.prioridad}`}>
                     {tarea.prioridad}
                 </span>

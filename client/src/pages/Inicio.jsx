@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/useAuth.js';
 import { Link } from 'react-router';
+import { formatearFecha } from '../utils/fecha';
 import './Inicio.css';
 
 function Inicio() {
@@ -15,10 +16,10 @@ function Inicio() {
     const [categorias, setCategorias] = useState([]);
     const [vencidas, setVencidas] = useState([]);
 
-    useEffect(() =>{
+    useEffect(() => {
         const cargarVencidas = async () => {
             try {
-                const res = await fetch('http://localhost:3000/api/tasks/vencidas', {
+                const res = await fetch('/api/tasks/vencidas', {
                     headers: {
                         'Authorization': `Bearer ${token}`
                     }
@@ -52,8 +53,6 @@ function Inicio() {
         }
         if (token) cargarCategorias();
     }, [token]);
-
-
 
     useEffect(() => {
         const cargarTareas = async () => {
@@ -124,7 +123,7 @@ function Inicio() {
                 if (nuevoEstado) {
                     setVencidas((prev) => prev.filter((t) => t.id !== id));
                 } else {
-                    const resVencidas = await fetch('http://localhost:3000/api/tasks/vencidas', {
+                    const resVencidas = await fetch('/api/tasks/vencidas', {
                         headers: { Authorization: `Bearer ${token}` }
                     });
                     const datosVencidas = await resVencidas.json();
@@ -155,7 +154,7 @@ function Inicio() {
             </div>
 
             <div className="inicio-propiedad">
-                <span className="inicio-fecha">{tarea.fecha_hora}</span>
+                <span className="inicio-fecha">{formatearFecha(tarea.fecha_hora)}</span>
                 <span className={`inicio-prioridad inicio-prioridad-${tarea.prioridad}`}>
                     {tarea.prioridad}
                 </span>
@@ -214,8 +213,8 @@ function Inicio() {
                     <p>Tienes {vencidas.length} tareas vencidas</p>
                     <ul>
                         {vencidas.map((t) => (
-                            <li key= {t.id}>
-                                {t.titulo} - {t.fecha_hora}
+                            <li key={t.id}>
+                                {t.titulo} - {formatearFecha(t.fecha_hora)}
                             </li>
                         ))}
                     </ul>
