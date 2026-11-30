@@ -19,6 +19,7 @@ function EditarTarea() {
     const [error, setError] = useState({});
     const [mensaje, setMensaje] = useState('');
     const [cargando, setCargando] = useState(true);
+    const [categorias, setCategorias] = useState([]);
 
     useEffect(() => {
         const cargarTarea = async () => {
@@ -48,6 +49,23 @@ function EditarTarea() {
         };
         cargarTarea();
     }, [id, token]);
+
+    useEffect(() => {
+        const cargarCategorias = async () => {
+            try {
+                const res = await fetch('http://localhost:3000/api/tasks/categorias', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const datos = await res.json();
+                if (res.ok) {
+                    setCategorias(datos.data ?? []);
+                }
+            } catch (err) {
+                console.error('Error al cargar categorías:', err);
+            }
+        };
+        if (token) cargarCategorias();
+    }, [token]);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -160,7 +178,13 @@ function EditarTarea() {
                     value={form.categoria}
                     onChange={handleChange}
                     placeholder="Escribe aquí la categoría"
+                    list="categorias-sugeridas"
                 />
+                <datalist id="categorias-sugeridas">
+                    {categorias.map((cat) => (
+                        <option key={cat} value={cat} />
+                    ))}
+                </datalist>
                 {error.categoria && <p className="mensaje-error">{error.categoria}</p>}
 
                 <label className="campo" htmlFor="descripcion">Descripción</label>
