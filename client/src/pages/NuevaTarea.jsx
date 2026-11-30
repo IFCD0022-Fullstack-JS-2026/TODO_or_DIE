@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from '../context/useAuth.js';
 import './NuevaTarea.css';
@@ -16,6 +16,24 @@ function NuevaTarea() {
     const { token } = useAuth();
     const [form, setForm] = useState(Inicial);
     const [error, setError] = useState({});
+    const [categorias, setCategorias] = useState([]);
+
+    useEffect(() => {
+        const cargarCategorias = async () => {
+            try {
+                const res = await fetch('http://localhost:3000/api/tasks/categorias', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const datos = await res.json();
+                if (res.ok) {
+                    setCategorias(datos.data ?? []);
+                }
+            } catch (err) {
+                console.error('Error al cargar categorías:', err);
+            }
+        };
+        if (token) cargarCategorias();
+    }, [token]);
 
     const handleChange = (e) => {
         const { name, type, checked, value } = e.target;
@@ -127,7 +145,13 @@ function NuevaTarea() {
                         className="input"
                         value={form.categoria}
                         onChange={handleChange}
+                        list="categorias-sugeridas"
                     />
+                    <datalist id="categorias-sugeridas">
+                        {categorias.map((cat) => (
+                            <option key={cat} value={cat} />
+                        ))}
+                    </datalist>
                     {error.categoria && <p className="mensaje-error">{error.categoria}</p>}
 
                     <label htmlFor="descripcion" className="campo">Descripción</label>
