@@ -1,7 +1,7 @@
 .estadisticas {
-    min-height: 100vh;
-    padding: 100px;
-    background: var(--color-bg-subtle);
+  min-height: 100vh;
+  padding: 100px;
+  background: var(--color-bg-subtle);
 }
 
 .estadisticas-titulo {
@@ -25,14 +25,14 @@
   border: 1px solid var(--color-border)
 }
 
-.estadisticas-section h2{
+.estadisticas-section h2 {
   color: var(--color-text-secondary);
   margin: 0;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--color-border);
 }
 
-.estadisticas-section div{
+.estadisticas-section div {
   background-color: var(--color-bg);
   padding: 20px;
   border-radius: var(--radius-md);
@@ -41,13 +41,13 @@
   border: 1px solid var(--color-border)
 }
 
-.estadisticas-lista li{
+.estadisticas-lista li {
   list-style: none;
   margin: 10px;
   padding: 10px;
 }
 
-.estadisticas-lista li span{
+.estadisticas-lista li span {
   list-style: none;
   margin: 10px;
   padding: 5px;
@@ -64,4 +64,19 @@
 
 .estadisticas-baja {
   background: var(--color-priority-low);
+}
+
+@media (max-width: 768px) {
+  .estadisticas {
+    padding: 10px;
+  }
+
+  .estadisticas-section {
+    flex-direction: column;
+    width: fit-content;
+  }
+
+  .estadisticas-section div {
+    margin: 30px;
+  }
 }
