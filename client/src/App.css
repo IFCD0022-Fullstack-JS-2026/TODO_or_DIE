@@ -149,16 +149,13 @@
     flex-direction: column;
     justify-content: center;
     gap: var(--space-2);
+     display: none;
   }
 
   .header-links,
   .header-acciones {
     justify-content: center;
     margin-left: 0;
-  }
-
-  .header-nav {
-    display: none;
   }
 
   .header {
@@ -189,7 +186,7 @@
   cursor: pointer;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 769px) {
   .menu-btn {
     display: none;
   }
@@ -197,6 +194,7 @@
   .header-nav-abierto{
     display: none;
   }
+  
 }
 
 

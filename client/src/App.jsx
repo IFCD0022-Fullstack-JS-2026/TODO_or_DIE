@@ -16,7 +16,7 @@ import { useAuth } from './context/useAuth.js'
 import BotonTema from './components/BotonTema';
 import CambiarPassword from './pages/CambiarPassword';
 import Calendario from './pages/Calendario.jsx'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 function App() {
   const navigate = useNavigate();
@@ -28,25 +28,36 @@ function App() {
     navigate('/login');
   };
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 768) {
+        setMenuAbierto(false);
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   return (
     <>
       <header className="header">
         <Link to="/" className="header-logo">TODO or DIE</Link>
 
-        <nav className="header-nav">
+        <nav className={`${menuAbierto ? 'header-nav-abierto' : 'header-nav'}`}>
           <div className="header-links">
             {usuario ? (
               <>
-                <NavLink to="/">Mis tareas</NavLink>
-                <NavLink to="/tasks/hoy">Para Hoy</NavLink>
-                <NavLink to="/tasks/calendario">Calendario</NavLink>
-                <NavLink to="/tareas/estadisticas">Estadísticas</NavLink>
-                <NavLink to="/perfil">Mi perfil</NavLink>
+                <NavLink to="/" onClick={() => setMenuAbierto(false)}>Mis tareas</NavLink>
+                <NavLink to="/tasks/hoy" onClick={() => setMenuAbierto(false)}>Para Hoy</NavLink>
+                <NavLink to="/tasks/calendario" onClick={() => setMenuAbierto(false)}>Calendario</NavLink>
+                <NavLink to="/tareas/estadisticas" onClick={() => setMenuAbierto(false)}>Estadísticas</NavLink>
+                <NavLink to="/perfil" onClick={() => setMenuAbierto(false)}>Mi perfil</NavLink>
               </>
             ) : (
               <>
-                <NavLink to="/login">Login</NavLink>
-                <NavLink to="/registro">Registro</NavLink>
+                <NavLink to="/login" onClick={() => setMenuAbierto(false)}>Login</NavLink>
+                <NavLink to="/registro"onClick={() => setMenuAbierto(false)}>Registro</NavLink>
               </>
             )}
           </div>
@@ -66,39 +77,7 @@ function App() {
           <span></span>
           <span></span>
         </button>
-        {
-          menuAbierto && (
-           
-              <nav className='header-nav-abierto'>
-                <div className="header-links">
-                  {usuario ? (
-                    <>
-                      <NavLink to="/">Mis tareas</NavLink>
-                      <NavLink to="/tasks/hoy">Para Hoy</NavLink>
-                      <NavLink to="/tasks/calendario">Calendario</NavLink>
-                      <NavLink to="/tareas/estadisticas">Estadísticas</NavLink>
-                      <NavLink to="/perfil">Mi perfil</NavLink>
-                    </>
-                  ) : (
-                    <>
-                      <NavLink to="/login">Login</NavLink>
-                      <NavLink to="/registro">Registro</NavLink>
-                    </>
-                  )}
-                </div>
 
-                <div className="header-acciones">
-                  <BotonTema />
-                  {usuario && (
-                    <button type="button" onClick={handleLogout} className="btn-logout">
-                      Cerrar sesión
-                    </button>
-                  )}
-                </div>
-              </nav>
-        
-          )
-        }
       </header>
 
       <Routes>
