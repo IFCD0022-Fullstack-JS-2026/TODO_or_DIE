@@ -421,3 +421,10 @@
     max-width: none;
   }
 }
+
+.inicio-vencidas {
+  background-color: var(--color-error-bg);
+  color: var(--color-error-text);
+  border:1px solid var(--color-error-border);
+  padding-inline: 10px;
+}

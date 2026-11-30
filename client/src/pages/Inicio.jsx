@@ -13,6 +13,26 @@ function Inicio() {
     const [filtros, setFiltros] = useState({ buscar: '', categoria: '' });
 
     const [categorias, setCategorias] = useState([]);
+    const [vencidas, setVencidas] = useState([]);
+
+    useEffect(() =>{
+        const cargarVencidas = async () => {
+            try {
+                const res = await fetch('http://localhost:3000/api/tasks/vencidas', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                const datos = await res.json();
+                if (res.ok) {
+                    setVencidas(datos.data ?? []);
+                }
+            } catch (err) {
+                console.error('Error al cargar tareas vencidas:', err);
+            }
+        }
+        if (token) cargarVencidas();
+    }, [token]);
 
     useEffect(() => {
         const cargarCategorias = async () => {
@@ -76,6 +96,7 @@ function Inicio() {
 
             const data = await res.json();
             if (res.ok) {
+                setVencidas((prev) => prev.filter((tarea) => tarea.id !== id));
                 setTareasAPI((prev) => prev.filter((tarea) => tarea.id !== id));
                 alert(data.message);
             } else {
@@ -99,8 +120,18 @@ function Inicio() {
             });
 
             const datos = await res.json();
-
             if (res.ok) {
+                if (nuevoEstado) {
+                    setVencidas((prev) => prev.filter((t) => t.id !== id));
+                } else {
+                    const resVencidas = await fetch('http://localhost:3000/api/tasks/vencidas', {
+                        headers: { Authorization: `Bearer ${token}` }
+                    });
+                    const datosVencidas = await resVencidas.json();
+                    if (resVencidas.ok) {
+                        setVencidas(datosVencidas.data ?? []);
+                    }
+                }
                 setTareasAPI((prev) =>
                     prev.map((t) => (t.id === id ? datos.data : t))
                 );
@@ -177,6 +208,19 @@ function Inicio() {
                     <span>Crear tarea</span>
                 </Link>
             </div>
+
+            {vencidas.length > 0 && (
+                <div className='inicio-vencidas'>
+                    <p>Tienes {vencidas.length} tareas vencidas</p>
+                    <ul>
+                        {vencidas.map((t) => (
+                            <li key= {t.id}>
+                                {t.titulo} - {t.fecha_hora}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
 
             <h1 className="inicio-titulo">Lista de tareas</h1>
 
