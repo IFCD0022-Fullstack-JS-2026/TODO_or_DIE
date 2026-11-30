@@ -96,6 +96,7 @@ function Inicio() {
 
             const data = await res.json();
             if (res.ok) {
+                setVencidas((prev) => prev.filter((tarea) => tarea.id !== id));
                 setTareasAPI((prev) => prev.filter((tarea) => tarea.id !== id));
                 alert(data.message);
             } else {
@@ -119,8 +120,18 @@ function Inicio() {
             });
 
             const datos = await res.json();
-
             if (res.ok) {
+                if (nuevoEstado) {
+                    setVencidas((prev) => prev.filter((t) => t.id !== id));
+                } else {
+                    const resVencidas = await fetch('http://localhost:3000/api/tasks/vencidas', {
+                        headers: { Authorization: `Bearer ${token}` }
+                    });
+                    const datosVencidas = await resVencidas.json();
+                    if (resVencidas.ok) {
+                        setVencidas(datosVencidas.data ?? []);
+                    }
+                }
                 setTareasAPI((prev) =>
                     prev.map((t) => (t.id === id ? datos.data : t))
                 );
