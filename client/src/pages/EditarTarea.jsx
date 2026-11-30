@@ -53,9 +53,7 @@ function EditarTarea() {
     useEffect(() => {
         const cargarCategorias = async () => {
             try {
-                const res = await fetch('http://localhost:3000/api/tasks/categorias', {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
+                const res = await fetch('/api/tasks/categorias', { headers: { 'Authorization': `Bearer ${token}` } });
                 const datos = await res.json();
                 if (res.ok) {
                     setCategorias(datos.data ?? []);
