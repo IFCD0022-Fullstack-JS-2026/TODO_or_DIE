@@ -12,7 +12,7 @@ function Hoy() {
     useEffect(() => {
         const CargarHoy = async () => {
             try {
-                const res = await fetch('http://localhost:3000/api/tasks/hoy', {
+                const res = await fetch('http://192.168.100.104:3000/api/tasks/hoy', {
                     method: "GET",
                     headers: {
                         "Content-Type": "application/json",

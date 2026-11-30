@@ -46,7 +46,7 @@ function NuevaTarea() {
         setError({});
 
         try {
-            const tarea = await fetch("http://localhost:3000/api/tasks", {
+            const tarea = await fetch("http://192.168.100.104:3000/api/tasks", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

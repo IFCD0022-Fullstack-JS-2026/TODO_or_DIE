@@ -18,7 +18,7 @@ function FormPerfil({ usuario, setUsuario, token, logout }) {
         setMensaje("");
 
         try {
-            const actualizar = await fetch("http://localhost:3000/api/users/perfil", {
+            const actualizar = await fetch("http://192.168.100.104:3000/api/users/perfil", {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
@@ -51,7 +51,7 @@ function FormPerfil({ usuario, setUsuario, token, logout }) {
 
         if (window.confirm("¿Quieres eliminar esta cuenta?")) {
             try {
-                const borrar = await fetch("http://localhost:3000/api/users/perfil", {
+                const borrar = await fetch("http://192.168.100.104:3000/api/users/perfil", {
                     method: "DELETE",
                     headers: {
                         "Content-Type": "application/json",

@@ -16,7 +16,7 @@ function Estadisticas() {
 
       try {
         const res = await fetch(
-          "http://localhost:3000/api/tasks/estadisticas",
+          "http://192.168.100.104:3000/api/tasks/estadisticas",
           {
             headers: {
               Authorization: `Bearer ${token}`,

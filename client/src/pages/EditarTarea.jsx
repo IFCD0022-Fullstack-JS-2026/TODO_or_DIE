@@ -23,7 +23,7 @@ function EditarTarea() {
     useEffect(() => {
         const cargarTarea = async () => {
             try {
-                const res = await fetch(`http://localhost:3000/api/tasks/${id}`, {
+                const res = await fetch(`http://192.168.100.104:3000/api/tasks/${id}`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 const datos = await res.json();
@@ -76,7 +76,7 @@ function EditarTarea() {
         setMensaje('');
 
         try {
-            const res = await fetch(`http://localhost:3000/api/tasks/${id}`, {
+            const res = await fetch(`http://192.168.100.104:3000/api/tasks/${id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
