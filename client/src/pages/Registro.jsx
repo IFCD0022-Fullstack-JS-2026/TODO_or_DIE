@@ -8,9 +8,11 @@ function Registro() {
     const [nombre, setNombre] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
+    const [password2, setPassword2] = useState("")
     const [error, setError] = useState("")
 
-    const {login, token} = useAuth()
+
+    const { login, token } = useAuth()
     const navigate = useNavigate()
 
     if (token) {
@@ -20,10 +22,16 @@ function Registro() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
-        if (!nombre.trim() || !email.trim() || !password.trim()) {
+        if (!nombre.trim() || !email.trim() || !password.trim() || !password2.trim()) {
             setError("Todos los campos deben estar rellenos");
             return
         }
+
+        if (password !== password2) {
+            setError("Las contraseñas no coinciden")
+            return
+        }
+
         try {
             const res = await fetch('/api/users/register', {
                 method: "POST",
@@ -55,8 +63,10 @@ function Registro() {
         if (name === "nombre") setNombre(value);
         if (name === "email") setEmail(value);
         if (name === "password") setPassword(value);
+        if (name === "password2") setPassword2(value)
 
         setError("");
+
     };
 
 
@@ -75,6 +85,10 @@ function Registro() {
                 <label className="auth-campo">
                     Contraseña
                     <input className="auth-input" type='password' name='password' value={password} onChange={handleInputChange} placeholder='Tu contraseña secreta!' />
+                </label>
+                <label className="auth-campo">
+                    Repetir contraseña
+                    <input className="auth-input" type='password' name='password2' value={password2} onChange={handleInputChange} placeholder='Repetir contraseña' />
                 </label>
                 {error && (
                     <div className='auth-error'>{error}</div>
