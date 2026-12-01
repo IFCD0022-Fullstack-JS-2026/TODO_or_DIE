@@ -16,6 +16,7 @@ import { useAuth } from './context/useAuth.js'
 import BotonTema from './components/BotonTema';
 import CambiarPassword from './pages/CambiarPassword';
 import Calendario from './pages/Calendario.jsx'
+import Confirmar from './pages/Confirmar.jsx'
 import { useState, useEffect } from 'react'
 
 function App() {
@@ -125,6 +126,7 @@ function App() {
 
         <Route path="/recuperar" element={<Recuperar />} />
         <Route path="/restablecer/:token" element={<Restablecer />} />
+        <Route path="/confirmar/:token" element={<Confirmar />} />
 
         <Route path="*" element={<NoEncontrada />} />
 
