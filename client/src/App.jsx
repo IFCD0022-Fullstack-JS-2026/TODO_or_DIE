@@ -63,7 +63,7 @@ function App() {
           </div>
 
           <div className="header-acciones">
-            <BotonTema />
+            <BotonTema onClick={() => setMenuAbierto(false)} />
             {usuario && (
               <button type="button" onClick={handleLogout} className="btn-logout">
                 Cerrar sesión
