@@ -243,6 +243,29 @@ para restablecer su contraseña.
 El enlace contiene un token JWT de recuperación con una validez de **15
 minutos**.
 
+### Cómo ver el correo (Preview URL de Ethereal)
+
+El servidor usa Ethereal, un servidor de correo de pruebas: los correos **no
+llegan a buzones reales**, sino que quedan guardados en Ethereal.
+
+Al hacer esta petición con un email registrado, en la consola del servidor
+aparece una línea como esta:
+
+```
+Preview URL: https://ethereal.email/message/...
+```
+
+Abre esa URL en el navegador para ver el correo. En la vista pública del
+mensaje puedes leer el texto o el HTML y pulsar (o copiar) el enlace
+`http://localhost:5173/restablecer/<token>` que lleva a la pantalla de
+**Restablecer**. Cada solicitud genera una Preview URL distinta, así que hay
+que usar la última que aparezca en la consola. El enlace del correo caduca a
+los 15 minutos.
+
+Si el email no está registrado no se envía ningún correo y, por tanto, no
+aparece la Preview URL, pero la respuesta HTTP es la misma que cuando sí
+existe, para no revelar qué cuentas están registradas.
+
 ### Request body
 
 ``` json
