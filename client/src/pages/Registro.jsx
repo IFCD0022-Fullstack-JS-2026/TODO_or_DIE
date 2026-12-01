@@ -87,7 +87,7 @@ function Registro() {
                     <input className="auth-input" type='password' name='password' value={password} onChange={handleInputChange} placeholder='Tu contraseña secreta!' />
                 </label>
                 <label className="auth-campo">
-                    Contraseña
+                    Repetir contraseña
                     <input className="auth-input" type='password' name='password2' value={password2} onChange={handleInputChange} placeholder='Repetir contraseña' />
                 </label>
                 {error && (
