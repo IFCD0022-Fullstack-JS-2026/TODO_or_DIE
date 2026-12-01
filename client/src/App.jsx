@@ -24,6 +24,7 @@ function App() {
   const [menuAbierto, setMenuAbierto] = useState(false);
 
   const handleLogout = () => {
+    setMenuAbierto(false);
     logout();
     navigate('/login');
   };
