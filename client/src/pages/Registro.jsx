@@ -1,7 +1,7 @@
 import './Auth.css'
 import { useState } from 'react'
 import { useAuth } from '../context/useAuth'
-import { Link, useNavigate, Navigate } from 'react-router'
+import { Link, Navigate } from 'react-router'
 
 function Registro() {
 
@@ -10,10 +10,9 @@ function Registro() {
     const [password, setPassword] = useState("")
     const [password2, setPassword2] = useState("")
     const [error, setError] = useState("")
+    const [mensaje, setMensaje] = useState("")
 
-
-    const { login, token } = useAuth()
-    const navigate = useNavigate()
+    const { token } = useAuth()
 
     if (token) {
         return <Navigate to="/" replace />
@@ -49,8 +48,11 @@ function Registro() {
                 return;
             }
             if (res.status === 201) {
-                await login(email, password);
-                navigate("/")
+                setMensaje(datos.message || "Te hemos enviado un correo para confirmar la cuenta")
+                setNombre("");
+                setEmail("");
+                setPassword("");
+                setPassword2("");
             }
         } catch {
             setError("Error de conexión con el servidor")
@@ -73,31 +75,41 @@ function Registro() {
     return (
         <main className="auth">
             <h1 className="auth-titulo">Registro</h1>
-            <form className="auth-form" onSubmit={handleSubmit}>
-                <label className="auth-campo">
-                    Nombre
-                    <input className="auth-input" type='text' name='nombre' value={nombre} onChange={handleInputChange} placeholder='Tu nombre' />
-                </label>
-                <label className="auth-campo">
-                    Email
-                    <input className="auth-input" type='email' name='email' value={email} onChange={handleInputChange} placeholder='tu@email.com' />
-                </label>
-                <label className="auth-campo">
-                    Contraseña
-                    <input className="auth-input" type='password' name='password' value={password} onChange={handleInputChange} placeholder='Tu contraseña secreta!' />
-                </label>
-                <label className="auth-campo">
-                    Repetir contraseña
-                    <input className="auth-input" type='password' name='password2' value={password2} onChange={handleInputChange} placeholder='Repetir contraseña' />
-                </label>
-                {error && (
-                    <div className='auth-error'>{error}</div>
-                )}
-                <button className="auth-boton" type='submit'>Crear cuenta</button>
-            </form>
+            {mensaje ? (
+                <div>
+                    <p>{mensaje}</p>
+                    <p className='login'>
+                        <Link to="/login">Ir a Login</Link>
+                    </p>
+                </div>
+            ) : (
+                <form className="auth-form" onSubmit={handleSubmit}>
+                    <label className="auth-campo">
+                        Nombre
+                        <input className="auth-input" type='text' name='nombre' value={nombre} onChange={handleInputChange} placeholder='Tu nombre' />
+                    </label>
+                    <label className="auth-campo">
+                        Email
+                        <input className="auth-input" type='email' name='email' value={email} onChange={handleInputChange} placeholder='tu@email.com' />
+                    </label>
+                    <label className="auth-campo">
+                        Contraseña
+                        <input className="auth-input" type='password' name='password' value={password} onChange={handleInputChange} placeholder='Tu contraseña secreta!' />
+                    </label>
+                    <label className="auth-campo">
+                        Repetir contraseña
+                        <input className="auth-input" type='password' name='password2' value={password2} onChange={handleInputChange} placeholder='Repetir contraseña' />
+                    </label>
+                    {error && (
+                        <div className='auth-error'>{error}</div>
+                    )}
+                    <button className="auth-boton" type='submit'>Crear cuenta</button>
+                </form>
+            )}
             <p className='login'>
                 ¿Ya tienes cuenta? <Link to="/login">Entra</Link>
             </p>
+
         </main>
     )
 }
