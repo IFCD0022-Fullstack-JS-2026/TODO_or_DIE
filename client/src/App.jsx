@@ -16,41 +16,55 @@ import { useAuth } from './context/useAuth.js'
 import BotonTema from './components/BotonTema';
 import CambiarPassword from './pages/CambiarPassword';
 import Calendario from './pages/Calendario.jsx'
+import { useState, useEffect } from 'react'
 
 function App() {
   const navigate = useNavigate();
   const { logout, usuario } = useAuth();
+  const [menuAbierto, setMenuAbierto] = useState(false);
 
   const handleLogout = () => {
+    setMenuAbierto(false);
     logout();
     navigate('/login');
   };
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 768) {
+        setMenuAbierto(false);
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
     <>
       <header className="header">
         <Link to="/" className="header-logo">TODO or DIE</Link>
 
-        <nav className="header-nav">
+        <nav className={`${menuAbierto ? 'header-nav-abierto' : 'header-nav'}`}>
           <div className="header-links">
             {usuario ? (
               <>
-                <NavLink to="/">Mis tareas</NavLink>
-                <NavLink to="/tasks/hoy">Para Hoy</NavLink>
-                <NavLink to="/tasks/calendario">Calendario</NavLink>
-                <NavLink to="/tareas/estadisticas">Estadísticas</NavLink>
-                <NavLink to="/perfil">Mi perfil</NavLink>
+                <NavLink to="/" onClick={() => setMenuAbierto(false)}>Mis tareas</NavLink>
+                <NavLink to="/tasks/hoy" onClick={() => setMenuAbierto(false)}>Para Hoy</NavLink>
+                <NavLink to="/tasks/calendario" onClick={() => setMenuAbierto(false)}>Calendario</NavLink>
+                <NavLink to="/tareas/estadisticas" onClick={() => setMenuAbierto(false)}>Estadísticas</NavLink>
+                <NavLink to="/perfil" onClick={() => setMenuAbierto(false)}>Mi perfil</NavLink>
               </>
             ) : (
               <>
-                <NavLink to="/login">Login</NavLink>
-                <NavLink to="/registro">Registro</NavLink>
+                <NavLink to="/login" onClick={() => setMenuAbierto(false)}>Login</NavLink>
+                <NavLink to="/registro"onClick={() => setMenuAbierto(false)}>Registro</NavLink>
               </>
             )}
           </div>
 
           <div className="header-acciones">
-            <BotonTema />
+            <BotonTema onClick={() => setMenuAbierto(false)} />
             {usuario && (
               <button type="button" onClick={handleLogout} className="btn-logout">
                 Cerrar sesión
@@ -58,6 +72,13 @@ function App() {
             )}
           </div>
         </nav>
+
+        <button className='menu-btn' onClick={() => setMenuAbierto(!menuAbierto)}>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
       </header>
 
       <Routes>
